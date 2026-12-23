@@ -17,7 +17,7 @@ end)
 local function open_project(cwd)
   require("fzf-lua").files({
     cwd = cwd,
-    fd_opts = "--type d --max-depth 1",
+    fd_opts = "--follow --type d --max-depth 1",
     actions = {
       ["enter"] = function(selected)
         local folder_name = require("fzf-lua").path.entry_to_file(selected[1])
@@ -43,7 +43,7 @@ vim.keymap.set("n", "<leader>cp", function()
   end)
 end)
 vim.keymap.set("n", "<leader>fc", function()
-  open_project("~/.dotfiles/.config/")
+  open_project("~/.config/")
 end)
 vim.keymap.set("n", "<leader>fs", function()
   open_project("~/Projects/school/")
