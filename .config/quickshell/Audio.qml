@@ -14,14 +14,20 @@ RowLayout {
     }
 
     Text {
-        text: (node.audio.volume * 100).toFixed(0) + "%"
+        text: Math.round((node?.audio?.volume ?? 0) * 100) + "%"
         font.family: fontFamily
         font.pixelSize: fontSize
         color: textColor
     }
 
     Text {
-        text: ""
+        text: {
+            const volume = node?.audio?.volume ?? 0
+            if (node?.audio?.muted) return "\u{f0581}"
+            if (volume < 0.33) return "\u{f057f}"
+            if (volume < 0.66) return "\u{f0580}"
+            return "\u{f057e}"
+        }
         font.family: fontFamily
         font.pixelSize: fontSize
         color: textColor

@@ -24,18 +24,17 @@ Scope {
             implicitHeight: 30
             color: "black"
 
+            Text {
+                anchors.centerIn: parent
+                text: Time.time
+                font.family: fontFamily
+                font.pixelSize: fontSize
+                color: "white"
+            }
+
             RowLayout {
                 anchors.fill: parent
 
-                Item {
-                    Layout.fillWidth: true
-                }
-                Text {
-                    text: Time.time
-                    font.family: fontFamily
-                    font.pixelSize: fontSize
-                    color: "white"
-                }
                 Item {
                     Layout.fillWidth: true
                 }
